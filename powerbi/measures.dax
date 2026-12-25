@@ -1,0 +1,9 @@
+-- Create these measures in Power BI after loading fact_sales and dimensions.
+Revenue = SUM(fact_sales[net_amount])
+Gross Revenue = SUM(fact_sales[gross_amount])
+Total Orders = DISTINCTCOUNT(fact_sales[order_id])
+Units Sold = SUM(fact_sales[quantity])
+Average Order Value = DIVIDE([Revenue], [Total Orders], 0)
+Discount Amount = [Gross Revenue] - [Revenue]
+Revenue Previous Month = CALCULATE([Revenue], DATEADD(dim_date[order_date], -1, MONTH))
+Revenue MoM % = DIVIDE([Revenue] - [Revenue Previous Month], [Revenue Previous Month])
